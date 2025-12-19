@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKS Dental Care</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff66b2;
+            --primary-dark: #e0559d;
+            --secondary: #ffffff;
+            --text-dark: #333333;
+            --text-light: #f8f8f8;
+            --accent: #4cd7d0;
+            --light-bg: #fff5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .notification-bell {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        /* Form Styling */
+        .appointment-form {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .photo-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .upload-btn {
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Calendar Styling */
+        .calendar-section {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-nav button {
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .week-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .day {
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .day.current {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .day.available {
+            background: #e8f5f4;
+            color: var(--text-dark);
+        }
+        
+        .day.booked {
+            background: #ffe6e6;
+            color: #999;
+            cursor: not-allowed;
+        }
+        
+        .time-slots {
+            margin-top: 20px;
+        }
+        
+        .time-slots h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .time-slot {
+            background: var(--light-bg);
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .time-slot.selected {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+        
+        /* Notifications Panel */
+        .notifications-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: var(--secondary);
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notifications-panel.open {
+            right: 0;
+        }
+        
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .close-notifications {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: var(--light-bg);
+        }
+        
+        .notification-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        #patientGender , .upload-btn {
+
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .slots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .notifications-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas-tooth fas"></i>
+                <h1>RKS Bethesda Dental Care</h1>
+            </div>
+            <div class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">3</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="appointment-form">
+                <h2 class="form-title">Book Your Appointment</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="patientName">Full Name</label>
+                        <input type="text" id="patientName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientAge">Age</label>
+                        <input type="number" id="patientAge" placeholder="Enter your age" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientGender">Gender</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientPhone">Phone Number</label>
+                        <input type="tel" id="patientPhone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientEmail">Email</label>
+                        <input type="email" id="patientEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentType">Appointment Type</label>
+                        <select id="appointmentType" required>
+                            <option value="">Select Service</option>
+                            <option value="checkup">Regular Checkup</option>
+                            <option value="cleaning">Teeth Cleaning</option>
+                            <option value="filling">Dental Filling</option>
+                            <option value="extraction">Tooth Extraction</option>
+                            <option value="whitening">Teeth Whitening</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="symptoms">Symptoms/Notes</label>
+                        <textarea id="symptoms" placeholder="Describe your symptoms or any additional notes"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Photo (Optional)</label>
+                        <div class="photo-upload">
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                                <i class="fas fa-camera"></i> Upload Photo
+                            </button>
+                            <span id="photoName"></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calendar-plus"></i> Book Appointment
+                    </button>
+                </form>
+            </div>
+            
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <h2 id="currentMonth">December 2024</h2>
+                    <div class="calendar-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                
+                <div class="week-days">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+                
+                <div class="days-grid" id="daysGrid">
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+                
+                <div class="time-slots">
+                    <h3>Available Time Slots</h3>
+                    <div class="slots-grid" id="timeSlots">
+                        <div class="time-slot" data-time="09:00">9:00 AM</div>
+                        <div class="time-slot" data-time="10:00">10:00 AM</div>
+                        <div class="time-slot" data-time="11:00">11:00 AM</div>
+                        <div class="time-slot" data-time="14:00">2:00 PM</div>
+                        <div class="time-slot" data-time="15:00">3:00 PM</div>
+                        <div class="time-slot" data-time="16:00">4:00 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notifications Panel -->
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+                <button class="close-notifications" id="closeNotifications">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="notification-item">
+                <h4>Appointment Reminder</h4>
+                <p>Your appointment with Dr. Smith is tomorrow at 2:00 PM</p>
+                <small>2 hours ago</small>
+            </div>
+            
+            <div class="notification-item">
+                <h4>Cleaning Due</h4>
+                <p>It's time for your regular dental cleaning. Book your appointment today!</p>
+                <small>1 day ago</small>
+            </div>
+            
+            <div class="notification-item">
+                <h4>Welcome!</h4>
+                <p>Welcome to RKS Dental Care. We're here to take care of your dental health.</p>
+                <small>3 days ago</small>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Calendar functionality
+        const currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+        let selectedDate = null;
+        let selectedTime = null;
+        
+        const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        
+        function generateCalendar(month, year) {
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysGrid = document.getElementById('daysGrid');
+            const monthElement = document.getElementById('currentMonth');
+            
+            monthElement.textContent = `${months[month]} ${year}`;
+            daysGrid.innerHTML = '';
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'day';
+                daysGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                dayElement.textContent = day;
+                
+                const dayDate = new Date(year, month, day);
+                const today = new Date();
+                
+                if (dayDate.toDateString() === today.toDateString()) {
+                    dayElement.classList.add('current');
+                }
+                
+                if (dayDate >= today) {
+                    dayElement.classList.add('available');
+                    dayElement.addEventListener('click', () => selectDate(dayElement, dayDate));
+                } else {
+                    dayElement.classList.add('booked');
+                }
+                
+                daysGrid.appendChild(dayElement);
+            }
+        }
+        
+        function selectDate(element, date) {
+            document.querySelectorAll('.day.selected').forEach(day => {
+                day.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedDate = date;
+        }
+        
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot.selected').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                slot.classList.add('selected');
+                selectedTime = slot.dataset.time;
+            });
+        });
+        
+        // Calendar navigation
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar(currentMonth, currentYear);
+        });
+        
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generateCalendar(currentMonth, currentYear);
+        });
+        
+        // Notifications panel
+        document.getElementById('notificationBell').addEventListener('click', () => {
+            document.getElementById('notificationsPanel').classList.add('open');
+        });
+        
+        document.getElementById('closeNotifications').addEventListener('click', () => {
+            document.getElementById('notificationsPanel').classList.remove('open');
+        });
+        
+        // Photo upload
+        document.getElementById('photoUpload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('photoName').textContent = file.name;
+            }
+        });
+        
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!selectedDate || !selectedTime) {
+                alert('Please select a date and time for your appointment.');
+                return;
+            }
+            
+            const formData = {
+                name: document.getElementById('patientName').value,
+                age: document.getElementById('patientAge').value,
+                gender: document.getElementById('patientGender').value,
+                phone: document.getElementById('patientPhone').value,
+                email: document.getElementById('patientEmail').value,
+                appointmentType: document.getElementById('appointmentType').value,
+                symptoms: document.getElementById('symptoms').value,
+                date: selectedDate.toDateString(),
+                time: selectedTime
+            };
+            
+            // Simulate booking confirmation
+            alert(`Appointment booked successfully!\n\nDetails:\nName: ${formData.name}\nDate: ${formData.date}\nTime: ${selectedTime === '09:00' ? '9:00 AM' : selectedTime === '10:00' ? '10:00 AM' : selectedTime === '11:00' ? '11:00 AM' : selectedTime === '14:00' ? '2:00 PM' : selectedTime === '15:00' ? '3:00 PM' : '4:00 PM'}\nService: ${formData.appointmentType}\n\nWe'll send you a confirmation email shortly.`);
+            
+            // Reset form
+            document.getElementById('appointmentForm').reset();
+            document.querySelectorAll('.day.selected, .time-slot.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById('photoName').textContent = '';
+        });
+        
+        // Initialize calendar
+        generateCalendar(currentMonth, currentYear);
+    </script>
+</body>
+</html>
